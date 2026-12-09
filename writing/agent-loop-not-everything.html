@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Most things called agents are workflows. How to decide how much control the model gets, and four rules that apply either way.">
+  <title>You Don’t Need an Agent Loop for Everything | Shivam Gupta</title>
+  <script src="/theme.js?v=5"></script>
+  <link rel="preload" href="/fonts/aspekta-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=13">
+  <script defer src="https://cloud.umami.is/script.js"
+    data-website-id="e5fa7d14-bcfc-4fc7-96ba-11acc36b5e61"
+    data-domains="shivamgupta021.github.io"></script>
+  <script src="/portfolio.js?v=5" defer></script>
+</head>
+<body>
+  <div class="perspective-grid" aria-hidden="true"></div>
+  <main class="page article">
+    <div class="portfolio-heading">
+      <a class="back" href="/">← Portfolio</a>
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="theme-track" aria-hidden="true"><span>☾</span><span>☼</span></span>
+      </button>
+    </div>
+
+    <article>
+      <h1>You Don’t Need an Agent Loop for Everything</h1>
+
+      <p>Most things called “agents” are workflows. That isn’t an insult. It’s usually the right call, and it’s why they keep working in production.</p>
+
+      <p>I’ve seen a lot of systems that hand a model a pile of tools and a <code>while</code> loop to solve a problem where the steps never change. They’re slower, cost more, and fail in ways you can’t reproduce. The loop wasn’t needed. Nobody asked who should decide what happens next.</p>
+
+      <h2>Workflow or agent: who owns the order?</h2>
+
+      <p>A <strong>workflow</strong> is a system where your code owns the order of the steps. The model fills in the content of each step, but your code decides what runs, in what order, and when to stop.</p>
+
+      <p>An <strong>agent</strong> is a system where the model decides the next step. It looks at what it has so far, picks an action, sees the result, and picks again. Your code can only bound it.</p>
+
+      <p>That’s the whole difference. It isn’t about how smart the model is or how many tools it has. It’s about who holds the steering wheel.</p>
+
+      <h2>It’s a dial, not a switch</h2>
+
+      <p>Between “one prompt” and “fully autonomous” there are several shapes. Think of them as a dial. Each step to the right gives the model more control, which buys flexibility and costs predictability, cost control and debuggability.</p>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Shape</th><th scope="col">Who decides the path</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Single call</th><td>Your code. One prompt, one answer.</td></tr>
+          <tr><th scope="row">Prompt chain</th><td>Your code. A fixed sequence of focused calls, each using the last output.</td></tr>
+          <tr><th scope="row">Routing</th><td>The model picks a branch, then a fixed workflow for that branch runs.</td></tr>
+          <tr><th scope="row">Parallelization</th><td>Your code fans out independent calls and merges the results.</td></tr>
+          <tr><th scope="row">Orchestrator-workers</th><td>The model writes the plan as data. Your code runs it.</td></tr>
+          <tr><th scope="row">Agent loop</th><td>The model chooses every step, until it decides it’s done.</td></tr>
+          <tr><th scope="row">Agent with subagents</th><td>The model chooses steps and delegates whole sub-problems to other agents.</td></tr>
+        </tbody>
+      </table>
+
+      <p>The first five are workflows. Only the last two are agents. The left side is cheap, predictable and easy to debug. The right side is flexible, has variable cost, and needs traces and limits to stay sane.</p>
+
+      <p>Start on the left. Move right only when the problem forces you to.</p>
+
+      <h2>Two things that aren’t on the dial</h2>
+
+      <p>An <strong>evaluator loop</strong> (generate, check, revise) and a <strong>human gate</strong> (a person approves before something happens) are safeguards. You can add them at any point on the dial. They don’t make a system more or less of an agent.</p>
+
+      <p>Put the evaluator loop anywhere you can measure quality. Prefer a deterministic check, like tests or a schema, over another model acting as a judge. Your code, not the model, should decide when the loop ends.</p>
+
+      <h2>Four rules for any shape</h2>
+
+      <ol>
+        <li><strong>Fixed where you can, flexible where you must.</strong> Keep the order of steps in code wherever it’s known. Let the model decide only the parts that depend on what it finds.</li>
+        <li><strong>Gate before side effects.</strong> If the system sends, pays, deletes or files something you can’t undo, put a human approval step before it. Put the earliest gate where a mistake is cheapest to fix, usually at the plan, not the final output.</li>
+        <li><strong>Cap every loop.</strong> Maximum steps, rounds, subtasks, tokens and seconds. Never an open-ended loop. A cap turns a runaway bill into an error message.</li>
+        <li><strong>Save every stage.</strong> Persist each stage’s output so a failure, or a slow human, resumes the work without repeating paid calls.</li>
+      </ol>
+
+      <p>Notice that none of these says “use an agent”. They apply to a three-step chain just as much as to a loop.</p>
+
+      <h2>How to decide</h2>
+
+      <p>Ask these about the part of the system you’re designing:</p>
+
+      <ul>
+        <li>Can you write the steps down before the input arrives?</li>
+        <li>Are they the same every time, or only the content changes?</li>
+        <li>Does the result of one step change which step comes next?</li>
+      </ul>
+
+      <p>If you can write the steps down, and they don’t change, it’s a workflow. Build a chain, add a router if inputs differ in kind, fan out if parts are independent. You’ll get something you can test, cost out and debug.</p>
+
+      <p>If each result genuinely changes what to do next and you can’t know the path in advance, that’s when a loop earns its place. Then bound it: a step budget, scoped tools, timeouts, and traces you actually read.</p>
+
+      <h2>The point</h2>
+
+      <p>Autonomy is a cost you pay for flexibility. Pay it only where the problem needs it, and keep everything else in code you can read. Most of the time, the best agent is a workflow.</p>
+    </article>
+  </main>
+</body>
+</html>

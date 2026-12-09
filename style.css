@@ -336,3 +336,94 @@ h2 {
     border-color: ButtonText;
   }
 }
+
+/* Article pages */
+.back {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.back:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.article article {
+  margin-block-start: 1.5rem;
+}
+
+.article article > * + * {
+  margin-block-start: 1rem;
+}
+
+.article h2 {
+  margin-block: 2rem 0;
+}
+
+.article h2 + * {
+  margin-block-start: 0.6rem;
+}
+
+.article ol, .article ul {
+  padding-inline-start: 1.4rem;
+}
+
+.article li + li {
+  margin-block-start: 0.5rem;
+}
+
+.article strong {
+  font-weight: 650;
+}
+
+.article code, .article pre {
+  font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--surface);
+  border-radius: 0.3rem;
+}
+
+.article code {
+  padding: 0.1em 0.35em;
+}
+
+.article pre {
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+}
+
+.article pre code {
+  padding: 0;
+  background: none;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.article th, .article td {
+  padding: 0.55rem 0.7rem 0.55rem 0;
+  border-block-end: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.article thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.article tbody th {
+  white-space: nowrap;
+  font-weight: 650;
+}
+
+@media (max-width: 36rem) {
+  .article tbody th {
+    white-space: normal;
+  }
+}
