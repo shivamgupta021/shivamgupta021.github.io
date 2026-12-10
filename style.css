@@ -491,12 +491,12 @@ nav a:hover, nav a[aria-current="page"] {
 
 /* Decision tool at the top of the agent loop post */
 .page .decide {
-  --accent: light-dark(#c2560c, #ff9433);
+  --accent: light-dark(#b4372c, #f0776c);
   margin-block: 1.5rem 2rem;
   padding: 1.25rem 1.4rem 1.4rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
+  border: 1px solid var(--rule);
   border-radius: 1rem;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .page .decide::before {
@@ -512,17 +512,8 @@ nav a:hover, nav a[aria-current="page"] {
   font-size: 1.2rem;
 }
 
-.page .decide h2 {
-  color: var(--accent);
-}
-
-.decide button:hover, .decide button:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.decide button:focus-visible {
-  outline-color: var(--accent);
+.decide button:hover {
+  border-color: var(--text);
 }
 
 .decide-progress {
