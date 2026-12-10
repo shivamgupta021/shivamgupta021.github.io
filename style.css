@@ -396,6 +396,27 @@ nav a:hover, nav a[aria-current="page"] {
   padding-block-start: clamp(2rem, 5vw, 3.5rem);
 }
 
+.intro {
+  display: flow-root;
+}
+
+.portrait {
+  float: right;
+  width: 13rem;
+  height: auto;
+  margin: 0.4rem 0 1rem 1.5rem;
+  border-radius: 1rem;
+}
+
+@media (max-width: 36rem) {
+  .portrait {
+    float: none;
+    display: block;
+    width: 11rem;
+    margin: 0 0 1.25rem;
+  }
+}
+
 /* Blogs list and posts */
 .page .subtitle, .meta, .posts p, .posts time {
   color: var(--muted);
