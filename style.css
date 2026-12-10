@@ -89,7 +89,7 @@ a:focus-visible, button:focus-visible {
 }
 
 .page {
-  max-width: min(42rem, 67ch);
+  max-width: 52rem;
   margin-inline: auto;
   padding-block: clamp(2.4rem, 8vw, 7rem) clamp(2.5rem, 8vw, 5rem);
   padding-inline: var(--gutter);
@@ -341,7 +341,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  max-width: min(42rem, 67ch);
+  max-width: 52rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -402,9 +402,9 @@ nav a:hover, nav a[aria-current="page"] {
 
 .portrait {
   float: right;
-  width: 13rem;
+  width: 17rem;
   height: auto;
-  margin: 0.4rem 0 1rem 1.5rem;
+  margin: 0.4rem 0 1rem 2rem;
   border-radius: 1rem;
 }
 
@@ -412,8 +412,8 @@ nav a:hover, nav a[aria-current="page"] {
   .portrait {
     float: none;
     display: block;
-    width: 11rem;
-    margin: 0 0 1.25rem;
+    width: 13rem;
+    margin: 0 auto 1.5rem;
   }
 }
 
