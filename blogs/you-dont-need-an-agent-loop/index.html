@@ -63,7 +63,7 @@
           <tr><th scope="row">Prompt chain</th><td>A fixed sequence of calls, each working on the previous output.</td><td class="level"><span class="meter" style="--level: 2; --hue: 150" role="img" aria-label="2 of 7"></span></td></tr>
           <tr><th scope="row">Parallelization</th><td>Your code runs independent calls at once and combines them.</td><td class="level"><span class="meter" style="--level: 3; --hue: 130" role="img" aria-label="3 of 7"></span></td></tr>
           <tr><th scope="row">Routing</th><td>The model picks a category and your code runs the matching branch.</td><td class="level"><span class="meter" style="--level: 4; --hue: 105" role="img" aria-label="4 of 7"></span></td></tr>
-          <tr><th scope="row">Orchestrator-workers</th><td>The model writes a plan as data and your code carries it out.</td><td class="level"><span class="meter" style="--level: 5; --hue: 85" role="img" aria-label="5 of 7"></span></td></tr>
+          <tr><th scope="row">Orchestrator-workers</th><td>A model splits the task into subtasks, workers handle them and the results are combined.</td><td class="level"><span class="meter" style="--level: 5; --hue: 85" role="img" aria-label="5 of 7"></span></td></tr>
         </tbody>
         <tbody>
           <tr class="group agents"><th colspan="3" scope="colgroup"><strong>Agents</strong> the model owns the order</th></tr>
@@ -78,7 +78,7 @@
 
       <h2>Safeguards fit anywhere</h2>
 
-      <p>Two patterns are often listed alongside the ones above, although they answer a different question. An evaluator loop generates an output, checks it and revises it. A human gate pauses the system until a person approves. Either can be added to a single call or to a full agent.</p>
+      <p>Two patterns are often listed alongside the ones above, although they answer a different question. An evaluator loop generates an output, checks it and revises it. (Anthropic calls this evaluator-optimizer and counts it as a workflow.) A human gate pauses the system until a person approves. Either can be added to a single call or to a full agent.</p>
 
       <p>For the evaluator loop, a deterministic check such as a test suite or a schema is better than asking another model for its opinion, whenever such a check exists. Your code should also decide when the revising stops.</p>
 
