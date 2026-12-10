@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Many things we call agents are better built as workflows. How to decide how much control the model should have.">
+  <title>You Don’t Need an Agent Loop for Everything | Shivam Gupta</title>
+  <script src="/theme.js?v=5"></script>
+  <link rel="preload" href="/fonts/aspekta-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=13">
+  <script defer src="https://cloud.umami.is/script.js"
+    data-website-id="e5fa7d14-bcfc-4fc7-96ba-11acc36b5e61"
+    data-domains="shivamgupta.org,shivamgupta021.github.io"></script>
+  <script src="/portfolio.js?v=5" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="/">Shivam Gupta</a>
+    <nav aria-label="Main">
+      <a href="/blogs/">Blogs</a>
+      <a href="/resume_shivam_gupta.pdf" type="application/pdf" target="_blank" rel="noopener" data-track="resume_click">Resume</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <span class="theme-track" aria-hidden="true"><span>☾</span><span>☼</span></span>
+    </button>
+  </header>
+  <main class="page">
+    <article>
+      <h1>You Don’t Need an Agent Loop for Everything</h1>
+      <p class="meta">AI Systems · <time datetime="2026-12-10">Dec 10, 2026</time> · 4 min read</p>
+      <p>When we start building something with a language model, it is tempting to reach for an agent first. Give the model a few tools, put it in a loop, and let it work out the rest. It demos well, and for some problems it is the right design.</p>
+
+      <p>For many others, the steps are already known before the first request arrives. In those cases the loop adds cost and unpredictability without adding anything the system needed. So before picking a framework or a pattern, it helps to settle one question: who decides what happens next?</p>
+
+      <h2>Workflows and agents</h2>
+
+      <p>In a workflow, your code decides the order of the steps. The model may write, classify or summarise inside each step, but the sequence lives in code. You can read it, test it and know when it will stop.</p>
+
+      <p>In an agent, the model decides the order. It looks at what it has so far, chooses an action, reads the result and chooses again. Your code no longer describes the path. What it can do is limit the path, by controlling which tools are available and how long the model may keep going.</p>
+
+      <p>A workflow can call a very capable model and an agent can run on a small one. The number of tools does not settle it either. The difference is only in where the control sits.</p>
+
+      <h2>The range in between</h2>
+
+      <p>These are two ends of a range, and most useful systems sit somewhere along it. The table goes from the least model control to the most.</p>
+
+      <table>
+        <thead>
+          <tr><th scope="col">Shape</th><th scope="col">How the path is chosen</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Single call</th><td>There is one step. One prompt goes in and one answer comes out.</td></tr>
+          <tr><th scope="row">Prompt chain</th><td>A fixed sequence of calls, each working on the previous output.</td></tr>
+          <tr><th scope="row">Routing</th><td>The model picks a category and your code runs the matching branch.</td></tr>
+          <tr><th scope="row">Parallelization</th><td>Your code runs independent calls at the same time and combines them.</td></tr>
+          <tr><th scope="row">Orchestrator-workers</th><td>The model writes a plan as data and your code carries it out.</td></tr>
+          <tr><th scope="row">Agent loop</th><td>The model chooses each step until it decides the work is done.</td></tr>
+          <tr><th scope="row">Agent with subagents</th><td>The model also hands parts of the problem to other agents.</td></tr>
+        </tbody>
+      </table>
+
+      <p>The first five are workflows, even though routing and orchestration let the model make a choice. In both, the choice is made once, at a point you picked, and your code takes over again. The last two are agents.</p>
+
+      <p>Moving down the table makes a system more flexible. It also makes it harder to predict what a request will cost, how long it will take and why it failed. That trade is worth making only when the problem needs the flexibility, so it makes sense to start at the top and move down when a simpler shape stops being enough.</p>
+
+      <h2>Safeguards fit anywhere</h2>
+
+      <p>Two patterns are often listed alongside the ones above, although they answer a different question. An evaluator loop generates an output, checks it and revises it. A human gate pauses the system until a person approves. Either can be added to a single call or to a full agent.</p>
+
+      <p>For the evaluator loop, a deterministic check such as a test suite or a schema is better than asking another model for its opinion, whenever such a check exists. Your code should also decide when the revising stops.</p>
+
+      <h2>Four rules that hold for any shape</h2>
+
+      <h3>Keep the path fixed where you can</h3>
+
+      <p>If you know that step two always follows step one, write that in code. Leave to the model only the decisions that depend on what it finds along the way.</p>
+
+      <h3>Ask before side effects</h3>
+
+      <p>Sending an email, taking a payment or deleting a record cannot always be undone, so a person should approve it first. It also helps to ask early. Correcting a plan is much cheaper than correcting the finished work built on a wrong plan.</p>
+
+      <h3>Put a cap on every loop</h3>
+
+      <p>Limit the steps, revision rounds, subtasks, tokens and time. A loop that hits its limit gives you an error to investigate. A loop without one gives you a bill.</p>
+
+      <h3>Save the output of every stage</h3>
+
+      <p>Calls fail and people take hours to approve things. If each stage is saved, the system can resume where it stopped instead of paying for the same work again.</p>
+
+      <h2>How to decide</h2>
+
+      <p>Take the part of the system you are designing and try to write its steps down before seeing any input. If you can, and only the content changes from one request to the next, build a workflow. Add routing if the inputs come in different kinds, and run calls in parallel if the parts do not depend on each other.</p>
+
+      <p>If you cannot, because what you learn in one step changes what the next step should be, an agent loop has earned its place. Give it a step budget, only the tools it needs and traces that you actually read.</p>
+
+      <p>A single product will often need both. The outer flow can be ordinary code, with a loop inside the one step that is open-ended.</p>
+    </article>
+  </main>
+</body>
+</html>
