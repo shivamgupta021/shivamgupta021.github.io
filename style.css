@@ -491,9 +491,10 @@ nav a:hover, nav a[aria-current="page"] {
 
 /* Decision tool at the top of the agent loop post */
 .page .decide {
+  --accent: light-dark(#c2560c, #ff9433);
   margin-block: 1.5rem 2rem;
   padding: 1.25rem 1.4rem 1.4rem;
-  border: 1px solid var(--rule);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
   border-radius: 1rem;
   background: var(--paper);
 }
@@ -509,6 +510,19 @@ nav a:hover, nav a[aria-current="page"] {
 .page .decide h2 {
   margin: 0;
   font-size: 1.2rem;
+}
+
+.page .decide h2 {
+  color: var(--accent);
+}
+
+.decide button:hover, .decide button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.decide button:focus-visible {
+  outline-color: var(--accent);
 }
 
 .decide-progress {
@@ -571,10 +585,6 @@ nav a:hover, nav a[aria-current="page"] {
   color: var(--text);
   font: 650 1rem "Aspekta", system-ui, sans-serif;
   cursor: pointer;
-}
-
-.decide button:hover {
-  border-color: var(--text);
 }
 
 /* Table of shapes, from least to most model control */
