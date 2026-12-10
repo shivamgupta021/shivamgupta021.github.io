@@ -591,8 +591,12 @@ nav a:hover, nav a[aria-current="page"] {
   font-weight: 700;
 }
 
+.article .dial .group strong {
+  color: light-dark(oklch(0.5 0.11 155), oklch(0.8 0.12 155));
+}
+
 .article .dial .agents strong {
-  color: var(--accent);
+  color: light-dark(oklch(0.52 0.17 28), oklch(0.74 0.15 28));
 }
 
 .article .dial .level {
@@ -600,17 +604,15 @@ nav a:hover, nav a[aria-current="page"] {
   padding-inline-end: 0;
 }
 
+/* Green to red: the more control the model has, the less predictable the system. */
 .meter {
+  --fill: light-dark(oklch(0.6 0.13 var(--hue)), oklch(0.78 0.13 var(--hue)));
   display: block;
   width: 7rem;
   height: 0.5rem;
   margin-block-start: 0.45rem;
-  background: linear-gradient(90deg, var(--text) calc(var(--level) * 1rem), var(--rule) 0);
+  background: linear-gradient(90deg, var(--fill) calc(var(--level) * 1rem), var(--rule) 0);
   mask-image: repeating-linear-gradient(90deg, #000 0 0.8rem, transparent 0.8rem 1rem);
-}
-
-.agents ~ tr .meter {
-  background-image: linear-gradient(90deg, var(--accent) calc(var(--level) * 1rem), var(--rule) 0);
 }
 
 @media (forced-colors: active) {
