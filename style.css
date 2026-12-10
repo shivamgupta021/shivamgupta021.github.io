@@ -14,7 +14,7 @@
   --rule: light-dark(#e4e6e8, #383838);
   --surface: light-dark(#f2f3f4, #232323);
   --control-border: light-dark(#73777a, #8c8c8c);
-  --accent: light-dark(#b4372c, #f0776c);
+  --accent: light-dark(#1d5bd6, #7cacff);
   --gutter: clamp(1.125rem, 5vw, 2.5rem);
 }
 
@@ -495,7 +495,7 @@ nav a:hover, nav a[aria-current="page"] {
   padding: 1.25rem 1.4rem 1.4rem;
   border: 1px solid var(--rule);
   border-radius: 1rem;
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .page .decide::before {
