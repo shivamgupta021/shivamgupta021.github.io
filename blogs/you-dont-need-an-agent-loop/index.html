@@ -43,7 +43,7 @@
 
       <h2>Workflows and agents</h2>
 
-      <p>In a workflow, your code decides the order of the steps. The model may write, classify or summarise inside each step, but the sequence lives in code. You can read it, test it and know when it will stop.</p>
+      <p>In a workflow, your code decides the order of the steps. The model may write, classify or summarize inside each step, but the sequence lives in code. You can read it, test it and know when it will stop.</p>
 
       <p>In an agent, the model decides the order. It looks at what it has so far, chooses an action, reads the result and chooses again. Your code no longer describes the path. What it can do is limit the path, by controlling which tools are available and how long the model may keep going.</p>
 
@@ -51,7 +51,7 @@
 
       <h2>The range in between</h2>
 
-      <p>These are two ends of a range, and most useful systems sit somewhere along it. The table goes from the least model control to the most.</p>
+      <p>These are two ends of a range, and most useful systems sit somewhere along it. The table goes roughly from the least model control to the most. Most of the names come from Anthropic’s <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>.</p>
 
       <table class="dial">
         <thead>
@@ -61,8 +61,8 @@
           <tr class="group "><th colspan="3" scope="colgroup"><strong>Workflows</strong> your code owns the order</th></tr>
           <tr><th scope="row">Single call</th><td>One prompt goes in and one answer comes out.</td><td class="level"><span class="meter" style="--level: 1; --hue: 165" role="img" aria-label="1 of 7"></span></td></tr>
           <tr><th scope="row">Prompt chain</th><td>A fixed sequence of calls, each working on the previous output.</td><td class="level"><span class="meter" style="--level: 2; --hue: 150" role="img" aria-label="2 of 7"></span></td></tr>
-          <tr><th scope="row">Routing</th><td>The model picks a category and your code runs the matching branch.</td><td class="level"><span class="meter" style="--level: 3; --hue: 130" role="img" aria-label="3 of 7"></span></td></tr>
-          <tr><th scope="row">Parallelization</th><td>Your code runs independent calls at once and combines them.</td><td class="level"><span class="meter" style="--level: 4; --hue: 105" role="img" aria-label="4 of 7"></span></td></tr>
+          <tr><th scope="row">Parallelization</th><td>Your code runs independent calls at once and combines them.</td><td class="level"><span class="meter" style="--level: 3; --hue: 130" role="img" aria-label="3 of 7"></span></td></tr>
+          <tr><th scope="row">Routing</th><td>The model picks a category and your code runs the matching branch.</td><td class="level"><span class="meter" style="--level: 4; --hue: 105" role="img" aria-label="4 of 7"></span></td></tr>
           <tr><th scope="row">Orchestrator-workers</th><td>The model writes a plan as data and your code carries it out.</td><td class="level"><span class="meter" style="--level: 5; --hue: 85" role="img" aria-label="5 of 7"></span></td></tr>
         </tbody>
         <tbody>
@@ -88,9 +88,9 @@
 
       <p>If you know that step two always follows step one, write that in code. Leave to the model only the decisions that depend on what it finds along the way.</p>
 
-      <h3>Ask before side effects</h3>
+      <h3>Ask before anything you cannot undo</h3>
 
-      <p>Sending an email, taking a payment or deleting a record cannot always be undone, so a person should approve it first. It also helps to ask early. Correcting a plan is much cheaper than correcting the finished work built on a wrong plan.</p>
+      <p>Sending an email, taking a payment or deleting a record is hard to take back. When a model is the one deciding to do it, have a person approve it first. It also helps to ask early. Correcting a plan is much cheaper than correcting the finished work built on a wrong plan.</p>
 
       <h3>Put a cap on every loop</h3>
 
@@ -104,7 +104,7 @@
 
       <p>Take the part of the system you are designing and try to write its steps down before seeing any input. If you can, and only the content changes from one request to the next, build a workflow. Add routing if the inputs come in different kinds, and run calls in parallel if the parts do not depend on each other.</p>
 
-      <p>If you cannot, because what you learn in one step changes what the next step should be, an agent loop has earned its place. Give it a step budget, only the tools it needs and traces that you actually read.</p>
+      <p>If you cannot, that alone does not mean you need a loop. The model may be able to plan the steps once, after seeing the input, and your code can then carry out the plan. When what you learn in one step changes what the next step should be, an agent loop has earned its place. Give it a step budget, only the tools it needs and traces that you actually read.</p>
 
       <p>A single product will often need both. The outer flow can be ordinary code, with a loop inside the one step that is open-ended.</p>
     </article>
