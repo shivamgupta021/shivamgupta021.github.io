@@ -402,7 +402,7 @@ nav a:hover, nav a[aria-current="page"] {
 
 .portrait {
   float: right;
-  width: 17rem;
+  width: 13rem;
   height: auto;
   margin: 0.4rem 0 1rem 2rem;
   border-radius: 1rem;
@@ -412,7 +412,7 @@ nav a:hover, nav a[aria-current="page"] {
   .portrait {
     float: none;
     display: block;
-    width: 13rem;
+    width: 11rem;
     margin: 0 auto 1.5rem;
   }
 }
