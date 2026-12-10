@@ -15,6 +15,7 @@
     data-website-id="e5fa7d14-bcfc-4fc7-96ba-11acc36b5e61"
     data-domains="shivamgupta.org,shivamgupta021.github.io"></script>
   <script src="/portfolio.js?v=5" defer></script>
+  <script src="/decide.js?v=1" defer></script>
 </head>
 <body>
   <div class="perspective-grid" aria-hidden="true"></div>
@@ -31,6 +32,11 @@
     <article>
       <h1>You Don’t Need an Agent Loop</h1>
       <p class="meta">AI Systems · <time datetime="2026-12-10">Dec 10, 2026</time> · 4 min read</p>
+      <section class="decide" aria-labelledby="decide-title" hidden>
+        <h2 id="decide-title">Do you really need an agent loop?</h2>
+        <div class="decide-body" aria-live="polite"></div>
+      </section>
+
       <p>When we start building something with a language model, it is tempting to reach for an agent first. Give the model a few tools, put it in a loop, and let it work out the rest. It demos well, and for some problems it is the right design.</p>
 
       <p>For many others, the steps are already known before the first request arrives. In those cases the loop adds cost and unpredictability without adding anything the system needed. So before picking a framework or a pattern, it helps to settle one question: who decides what happens next?</p>
@@ -47,18 +53,22 @@
 
       <p>These are two ends of a range, and most useful systems sit somewhere along it. The table goes from the least model control to the most.</p>
 
-      <table>
+      <table class="dial">
         <thead>
-          <tr><th scope="col">Shape</th><th scope="col">How the path is chosen</th></tr>
+          <tr><th scope="col">Shape</th><th scope="col">How the path is chosen</th><th scope="col">Model control</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Single call</th><td>There is one step. One prompt goes in and one answer comes out.</td></tr>
-          <tr><th scope="row">Prompt chain</th><td>A fixed sequence of calls, each working on the previous output.</td></tr>
-          <tr><th scope="row">Routing</th><td>The model picks a category and your code runs the matching branch.</td></tr>
-          <tr><th scope="row">Parallelization</th><td>Your code runs independent calls at the same time and combines them.</td></tr>
-          <tr><th scope="row">Orchestrator-workers</th><td>The model writes a plan as data and your code carries it out.</td></tr>
-          <tr><th scope="row">Agent loop</th><td>The model chooses each step until it decides the work is done.</td></tr>
-          <tr><th scope="row">Agent with subagents</th><td>The model also hands parts of the problem to other agents.</td></tr>
+          <tr class="group "><th colspan="3" scope="colgroup"><strong>Workflows</strong> your code owns the order</th></tr>
+          <tr><th scope="row">Single call</th><td>One prompt goes in and one answer comes out.</td><td class="level"><span class="meter" style="--level: 1" role="img" aria-label="1 of 7"></span></td></tr>
+          <tr><th scope="row">Prompt chain</th><td>A fixed sequence of calls, each working on the previous output.</td><td class="level"><span class="meter" style="--level: 2" role="img" aria-label="2 of 7"></span></td></tr>
+          <tr><th scope="row">Routing</th><td>The model picks a category and your code runs the matching branch.</td><td class="level"><span class="meter" style="--level: 3" role="img" aria-label="3 of 7"></span></td></tr>
+          <tr><th scope="row">Parallelization</th><td>Your code runs independent calls at once and combines them.</td><td class="level"><span class="meter" style="--level: 4" role="img" aria-label="4 of 7"></span></td></tr>
+          <tr><th scope="row">Orchestrator-workers</th><td>The model writes a plan as data and your code carries it out.</td><td class="level"><span class="meter" style="--level: 5" role="img" aria-label="5 of 7"></span></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="group agents"><th colspan="3" scope="colgroup"><strong>Agents</strong> the model owns the order</th></tr>
+          <tr><th scope="row">Agent loop</th><td>The model chooses each step until it decides the work is done.</td><td class="level"><span class="meter" style="--level: 6" role="img" aria-label="6 of 7"></span></td></tr>
+          <tr><th scope="row">Agent with subagents</th><td>The model also hands parts of the problem to other agents.</td><td class="level"><span class="meter" style="--level: 7" role="img" aria-label="7 of 7"></span></td></tr>
         </tbody>
       </table>
 
