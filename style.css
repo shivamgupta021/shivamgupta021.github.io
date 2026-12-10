@@ -14,8 +14,6 @@
   --rule: light-dark(#e4e6e8, #383838);
   --surface: light-dark(#f2f3f4, #232323);
   --control-border: light-dark(#73777a, #8c8c8c);
-  --accent: light-dark(#b4372c, #f0776c);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --gutter: clamp(1.125rem, 5vw, 2.5rem);
 }
 
@@ -24,10 +22,49 @@
 }
 
 body {
+  isolation: isolate;
   background: var(--paper);
   color: var(--text);
   margin: 0;
   font: 1.125rem/1.6 "Aspekta", system-ui, sans-serif;
+}
+
+.perspective-grid {
+  --grid-cell: clamp(2.25rem, 4.6vw, 4rem);
+  --grid-line: light-dark(rgb(18 18 18 / 0.14), rgb(255 255 255 / 0.16));
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse, rgb(0 0 0 / 0.12) 18%, rgb(0 0 0 / 0.42) 52%, #000 94%);
+}
+
+.perspective-grid::before,
+.perspective-grid::after {
+  content: "";
+  position: absolute;
+  inset-inline: -65%;
+  block-size: 230%;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: center;
+}
+
+.perspective-grid::before {
+  inset-block-start: 0;
+  transform-origin: center top;
+  transform: perspective(125vh) rotateX(-52deg);
+  mask-image: linear-gradient(to bottom, #000 16%, rgb(0 0 0 / 0.44) 50%, transparent 95%);
+}
+
+.perspective-grid::after {
+  inset-block-end: 0;
+  transform-origin: center bottom;
+  transform: perspective(125vh) rotateX(52deg);
+  mask-image: linear-gradient(to top, #000 16%, rgb(0 0 0 / 0.44) 50%, transparent 95%);
 }
 
 h1, h2, p, ul {
@@ -51,89 +88,35 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-.site-header, .page {
-  max-width: 44rem;
+.page {
+  max-width: min(42rem, 67ch);
   margin-inline: auto;
+  padding-block: clamp(2.4rem, 8vw, 7rem) clamp(2.5rem, 8vw, 5rem);
   padding-inline: var(--gutter);
 }
 
-.site-header {
+.portfolio-heading {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.25rem;
-  padding-block: 1rem;
-  border-block-end: 1px solid var(--rule);
+  gap: clamp(0.35rem, 2vw, 0.85rem);
 }
 
-.site-name {
-  margin-inline-end: auto;
-  font: italic 700 1.35rem/1.2 var(--serif);
-  text-decoration: none;
-}
-
-nav {
+.intro-actions {
   display: flex;
-  gap: 1.25rem;
-  font-size: 1rem;
-}
-
-nav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: var(--text);
-}
-
-nav a[aria-current="page"] {
-  color: var(--accent);
-}
-
-.page {
-  padding-block: clamp(2rem, 6vw, 3.5rem) 4rem;
-}
-
-h1, h2, h3 {
-  font-family: var(--serif);
-  line-height: 1.2;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 h1 {
-  font-size: clamp(2rem, 6vw, 2.75rem);
-}
-
-h2 {
-  margin-block: 2.5rem 1rem;
-  font-size: 1.5rem;
-}
-
-h3 {
-  margin-block: 1.75rem 0;
-  font-size: 1.2rem;
-}
-
-.page p {
-  margin-block-start: 1.1rem;
-}
-
-.page .tagline {
-  color: var(--accent);
-  font: italic 600 1.4rem/1.4 var(--serif);
-}
-
-.page .subtitle, .meta, .entries p, .posts p, .posts time {
-  color: var(--muted);
-}
-
-.meta, .posts time {
-  font-size: 0.875rem;
+  font-size: clamp(2.35rem, 6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.07;
 }
 
 .profile-links {
   display: flex;
-  margin: 1rem 0 0 -0.8rem;
+  flex: none;
   padding: 0;
   list-style: none;
 }
@@ -153,53 +136,113 @@ h3 {
 }
 
 .profile-links svg {
+  display: block;
   width: 1.125rem;
   height: 1.125rem;
   fill: currentColor;
 }
 
-.entries, .posts {
+.intro-copy {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.55rem;
+  margin-block: 0.85rem;
+  color: var(--muted);
+}
+
+.intro-lead {
+  color: var(--text);
+  font-size: clamp(1.15rem, 2.1vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.intro-copy strong, .entries strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.resume-button {
+  --resume-border: var(--rule);
+  display: inline-grid;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  place-items: center;
+  padding-inline: 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(110deg, var(--resume-border), var(--rule) 75%) border-box;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.resume-button:is(:hover, :focus-visible) {
+  --resume-border: light-dark(#737984, #92979f);
+  color: var(--text);
+}
+
+.page section {
+  margin-block-start: clamp(1.85rem, 4.5vw, 2.65rem);
+}
+
+.page section::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 2px;
+  margin-block-end: 0.65rem;
+  background: linear-gradient(90deg, light-dark(#686f79, #8b929e), transparent);
+}
+
+h2 {
+  margin-block-end: 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+}
+
+.entries {
+  display: grid;
+  gap: 1.15rem;
   padding: 0;
   list-style: none;
 }
 
-.entries a, .posts a {
+.entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.65rem;
+  margin-block-end: 0.15rem;
+}
+
+.entries a {
   font-weight: 650;
 }
 
-.entries p, .posts p {
-  margin-block-start: 0.25rem;
+.job-title {
+  font-size: 0.9375rem;
 }
 
-.posts li {
-  display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 1rem;
-  padding-block-end: 1.5rem;
-  border-block-end: 1px solid var(--rule);
-}
-
-table {
-  width: 100%;
-  margin-block-start: 1.1rem;
-  border-collapse: collapse;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-th, td {
-  padding: 0.55rem 0.7rem 0.55rem 0;
-  border-block-end: 1px solid var(--rule);
-  text-align: start;
-  vertical-align: top;
-}
-
-thead th {
+.job-title, .entries p {
   color: var(--muted);
-  font-size: 0.875rem;
+}
+
+.projects {
+  gap: 0.65rem;
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.projects li a {
+  justify-self: start;
 }
 
 .theme {
@@ -261,22 +304,142 @@ thead th {
 }
 
 @media (max-width: 36rem) {
-  .site-name {
-    flex-basis: 100%;
+  .projects {
+    gap: 0.85rem;
   }
 
-  nav {
-    margin-inline-end: auto;
-  }
-
-  .posts li {
+  .projects li {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
+    gap: 0.12rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  h1 {
+    font-size: 2rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-track::before {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .perspective-grid {
+    display: none;
+  }
+
+  .resume-button {
+    border-color: ButtonText;
+  }
+}
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--paper);
+  border-block-end: 1px solid var(--rule);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: min(42rem, 67ch);
+  margin-inline: auto;
+  padding: 0.5rem var(--gutter);
+}
+
+.site-name {
+  margin-inline-end: auto;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a {
+  font-size: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+.site-header + .page {
+  padding-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Blogs list and posts */
+.page .subtitle, .meta, .posts p, .posts time {
+  color: var(--muted);
+}
+
+.page .subtitle {
+  margin-block-start: 0.85rem;
+}
+
+.meta, .posts time {
+  font-size: 0.875rem;
+}
+
+.posts {
+  display: grid;
+  gap: 1.15rem;
+  padding: 0;
+  list-style: none;
+}
+
+.posts li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.posts a {
+  font-weight: 650;
+}
+
+.article p, .article table {
+  margin-block-start: 1rem;
+}
+
+.article h2 {
+  margin-block: 2.25rem 0;
+}
+
+.article h3 {
+  margin-block: 1.5rem 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.article th, .article td {
+  padding: 0.55rem 0.7rem 0.55rem 0;
+  border-block-end: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.article thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 36rem) {
+  .posts li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.12rem;
   }
 }

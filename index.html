@@ -4,40 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Shivam Gupta is a software engineer working on backend and AI systems.">
-  <title>Shivam Gupta</title>
+  <meta name="description" content="Shivam Gupta’s software engineering portfolio, résumé, and personal projects.">
+  <title>Portfolio | Shivam Gupta</title>
   <script src="/theme.js?v=5"></script>
   <link rel="preload" href="/fonts/aspekta-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=13">
+  <link rel="stylesheet" href="/style.css?v=14">
   <script defer src="https://cloud.umami.is/script.js"
     data-website-id="e5fa7d14-bcfc-4fc7-96ba-11acc36b5e61"
     data-domains="shivamgupta.org,shivamgupta021.github.io"></script>
   <script src="/portfolio.js?v=5" defer></script>
 </head>
 <body>
+  <div class="perspective-grid" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="site-name" href="/">Shivam Gupta</a>
-    <nav aria-label="Main">
-      <a href="/blogs/">Blogs</a>
-      <a href="/resume_shivam_gupta.pdf" type="application/pdf" target="_blank" rel="noopener" data-track="resume_click">Resume</a>
-    </nav>
-    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
-      <span class="theme-track" aria-hidden="true"><span>☾</span><span>☼</span></span>
-    </button>
+    <div class="site-header-inner">
+      <a class="site-name" href="/">Shivam Gupta</a>
+      <nav aria-label="Main"><a href="/blogs/">Blogs</a></nav>
+      <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="theme-track" aria-hidden="true"><span>☾</span><span>☼</span></span>
+      </button>
+    </div>
   </header>
   <main class="page">
-    <h1>Hi, I am Shivam</h1>
-    <p class="tagline">backend, AI systems, and shipping things end to end.</p>
-
-    <p>I am a software engineer who works mostly on the backend, with a growing interest in how AI systems behave once real people use them. I am looking for backend, backend-heavy full-stack, AI engineer and forward-deployed engineer roles.</p>
-
-    <p>Most recently I was a Software Engineer at <a href="https://emailzap.co/">EmailZap</a>, where I led the development and launch of a Gmail Chrome extension with 1,000+ downloads. I built real-time inbox updates over server-sent events, worked on LLM-assisted email search, and moved 8.3 million emails from SQL to MongoDB without losing any.</p>
-
-    <p>Before that, I was a Backend Engineering Intern at <a href="https://www.verbaflo.ai/">VerbaFlo</a>. I automated lead screening and follow-ups over WhatsApp and voice calls, which cut manual work by 40%, and built Redis-backed chat sessions that kept context after interruptions.</p>
-
-    <p>I write about what I learn in my <a href="/blogs/">blogs</a>.</p>
-
-    <ul class="profile-links" aria-label="Social profiles" role="list">
+    <div class="intro">
+      <div class="portfolio-heading">
+        <h1>Portfolio</h1>
+      </div>
+      <div class="intro-copy" id="about">
+        <p class="intro-lead">Hi, I’m <strong>Shivam Gupta</strong>. I <strong>build and ship software end to end</strong>.</p>
+        <p>I have <strong>two years of backend and frontend experience</strong>. At EmailZap, I led the development and launch of a <strong>Gmail Chrome extension with 1,000+ downloads</strong>.</p>
+        <p class="role-note">I’m looking for roles as a <strong>backend engineer</strong>, a <strong>full-stack engineer with a backend focus</strong>, an <strong>AI engineer</strong>, or a <strong>forward-deployed engineer (FDE)</strong>.</p>
+      </div>
+      <div class="intro-actions">
+        <a class="resume-button" href="/resume_shivam_gupta.pdf" type="application/pdf" target="_blank" rel="noopener" data-track="resume_click">Resume</a>
+        <ul class="profile-links" aria-label="Social profiles" role="list">
           <li>
             <a href="https://github.com/shivamgupta021" aria-label="GitHub" title="GitHub">
               <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
@@ -53,9 +53,31 @@
             </a>
           </li>
         </ul>
+      </div>
+    </div>
 
-    <section aria-labelledby="projects">
-      <h2 id="projects">Side projects</h2>
+    <section class="work-experience" aria-labelledby="work">
+      <h2 id="work">Work experience</h2>
+      <ul class="entries" role="list">
+        <li>
+          <div class="entry-heading">
+            <a href="https://emailzap.co/">EmailZap</a>
+            <span class="job-title">Software Engineer</span>
+          </div>
+          <p>I led frontend and backend development and deployment for a Gmail Chrome extension with <strong>1,000+ downloads</strong>. I built <strong>real-time inbox updates with server-sent events (SSE)</strong> and led a lossless migration of <strong>8.3 million emails</strong> from SQL to MongoDB.</p>
+        </li>
+        <li>
+          <div class="entry-heading">
+            <a href="https://www.verbaflo.ai/">VerbaFlo</a>
+            <span class="job-title">Backend Engineering Intern</span>
+          </div>
+          <p>I automated lead screening and scheduled follow-ups over WhatsApp and voice calls, cutting <strong>manual work by 40%</strong>. I also built <strong>Redis-backed chat sessions</strong> that kept conversation context after interruptions.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="side-projects" aria-labelledby="personal">
+      <h2 id="personal">Side projects</h2>
       <ul class="entries projects" role="list">
         <li>
           <a href="https://github.com/shivamgupta021/personal-agent" target="_blank" rel="noopener">Personal Agent</a>
