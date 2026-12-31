@@ -654,10 +654,11 @@ nav a:hover, nav a[aria-current="page"] {
   }
 }
 
-/* Cards on the Working with me page */
+/* Cards on the Working with me page: a bento grid of wide and narrow tiles. */
 .cards {
+  --coral: light-dark(#b4372c, #f0776c);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1rem;
   margin-block-start: 2rem;
   padding: 0;
@@ -665,15 +666,43 @@ nav a:hover, nav a[aria-current="page"] {
 }
 
 .cards li {
-  padding: 1.25rem 1.35rem 1.4rem;
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  background: var(--paper);
-  transition: border-color 150ms ease;
+  --x: 85%;
+  --y: 0%;
+  position: relative;
+  grid-column: span 2;
+  padding: 1.4rem;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  /* Two fills, then two borders: the lower pair only shows in the 1px edge. */
+  background:
+    radial-gradient(18rem circle at var(--x) var(--y), rgb(240 119 108 / 0.13), transparent 70%) padding-box,
+    linear-gradient(160deg, light-dark(#fff, #1c1c1c), light-dark(#f6f6f7, #141414)) padding-box,
+    radial-gradient(14rem circle at var(--x) var(--y), var(--coral), transparent 70%) border-box,
+    linear-gradient(var(--rule), var(--rule)) border-box;
+  box-shadow: 0 1rem 2.5rem -1.5rem light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.9));
 }
 
-.cards li:hover {
-  border-color: light-dark(#b4372c, #f0776c);
+.cards li:is(:nth-child(1), :nth-child(4)) {
+  grid-column: span 4;
+}
+
+.cards li:nth-child(n + 5) {
+  grid-column: span 3;
+}
+
+.cards .icon {
+  box-sizing: content-box;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-block-end: 1.1rem;
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .cards h2 {
@@ -684,9 +713,8 @@ nav a:hover, nav a[aria-current="page"] {
 }
 
 .cards .lead {
-  margin-block: 0.3rem 0.6rem;
-  color: light-dark(#b4372c, #f0776c);
-  font-size: 1.45rem;
+  margin-block: 0.25rem 0.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -699,7 +727,7 @@ nav a:hover, nav a[aria-current="page"] {
 }
 
 @media (max-width: 36rem) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
+  .cards li:nth-child(n) {
+    grid-column: 1 / -1;
   }
 }
