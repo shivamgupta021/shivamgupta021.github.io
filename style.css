@@ -654,80 +654,48 @@ nav a:hover, nav a[aria-current="page"] {
   }
 }
 
-/* Cards on the Working with me page: a bento grid of wide and narrow tiles. */
+/* Cards on the Working with me page: a big question, then the answer. */
 .cards {
-  --coral: light-dark(#b4372c, #f0776c);
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
-  margin-block-start: 2rem;
+  margin-block-start: 2.25rem;
   padding: 0;
   list-style: none;
 }
 
 .cards li {
-  --x: 85%;
-  --y: 0%;
-  position: relative;
-  grid-column: span 2;
-  padding: 1.4rem;
-  border: 1px solid transparent;
-  border-radius: 1.25rem;
-  /* Two fills, then two borders: the lower pair only shows in the 1px edge. */
-  background:
-    radial-gradient(18rem circle at var(--x) var(--y), rgb(240 119 108 / 0.13), transparent 70%) padding-box,
-    linear-gradient(160deg, light-dark(#fff, #1c1c1c), light-dark(#f6f6f7, #141414)) padding-box,
-    radial-gradient(14rem circle at var(--x) var(--y), var(--coral), transparent 70%) border-box,
-    linear-gradient(var(--rule), var(--rule)) border-box;
-  box-shadow: 0 1rem 2.5rem -1.5rem light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.9));
-}
-
-.cards li:is(:nth-child(1), :nth-child(4)) {
-  grid-column: span 4;
-}
-
-.cards li:nth-child(n + 5) {
-  grid-column: span 3;
-}
-
-.cards .icon {
-  box-sizing: content-box;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin-block-end: 1.1rem;
-  padding: 0.6rem;
+  padding: 1.6rem 1.5rem 1.7rem;
   border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-  fill: none;
-  stroke: var(--coral);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  border-radius: 1rem;
+  background: var(--paper);
 }
 
 .cards h2 {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-  letter-spacing: 0;
-}
-
-.cards .lead {
-  margin-block: 0.25rem 0.6rem;
-  font-size: 1.5rem;
+  margin-block-end: 0.9rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
-.cards p:last-child {
+.cards h2::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 2px;
+  margin-block-start: 0.9rem;
+  background: light-dark(#b4372c, #f0776c);
+}
+
+.cards p {
   color: var(--muted);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 @media (max-width: 36rem) {
-  .cards li:nth-child(n) {
-    grid-column: 1 / -1;
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
