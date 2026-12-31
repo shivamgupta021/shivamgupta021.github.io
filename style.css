@@ -671,6 +671,11 @@ nav a:hover, nav a[aria-current="page"] {
   background: var(--paper);
 }
 
+/* An odd card out takes the whole row. */
+.cards li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .cards h2 {
   margin-block-end: 0.9rem;
   font-size: 1.6rem;
